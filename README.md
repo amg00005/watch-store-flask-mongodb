@@ -34,4 +34,4 @@ python app/app.py
 
 Abre `http://localhost:5000`. Para usar tu propio catálogo, carga un CSV con `CSV_FILE=relojes.csv python app/cargar_datos.py`.
 
-La demo se regenera con `python tools/exportar_demo.py`.
+La demo se regenera con `python tools/exportar_demo.py` y su versión en inglés con `python tools/traducir_demo.py`.

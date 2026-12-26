@@ -8,11 +8,11 @@ A web app with catalogue, filters, basket, users, admin panel and statistics. Un
 
 **Author:** Amaia Martín Grande
 
-**[Open the live demo](https://amg00005.github.io/watch-store-flask-mongodb/)**
+**[Open the live demo](https://amg00005.github.io/watch-store-flask-mongodb/en/)**
 
-[![Demo preview](assets/demo.png)](https://amg00005.github.io/watch-store-flask-mongodb/)
+[![Demo preview](assets/demo.en.png)](https://amg00005.github.io/watch-store-flask-mongodb/en/)
 
-The demo is a static copy in Spanish. The catalogue and filters work, but it does not save the basket or send forms.
+The demo is a static copy. The catalogue and filters work, but it does not save the basket or send forms.
 
 ## What it includes
 

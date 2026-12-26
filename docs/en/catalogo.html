@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Watches</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static/css/site.css">
+  <style>
+      /* Ajuste rápido para el footer */
+      footer { background-color: #111; color: #bbb; font-size: 0.9rem; }
+      footer h5 { color: #D4AF37; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 1rem; margin-bottom: 1.5rem; }
+      footer a { color: #bbb; text-decoration: none; transition: 0.3s; }
+      footer a:hover { color: #fff; padding-left: 5px; }
+      .navbar-brand { font-weight: 800; letter-spacing: 2px; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <div class="aviso">University project. Fictional shop, brands and prices: nothing is for sale here.</div>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">LUNARIA</a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-medium">
+          <li class="nav-item px-2"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item px-2"><a class="nav-link" href="catalogo.html">Catalogue</a></li>
+          <li class="nav-item px-2"><a class="nav-link" href="subastas.html">Auctions</a></li>
+          
+          <li class="nav-item px-2"><a class="nav-link text-warning" href="estadisticas.html">Statistics</a></li>
+          
+          <li class="nav-item px-2"><a class="nav-link" href="tasacion.html">Sell a watch</a></li>
+          <li class="nav-item px-2"><a class="nav-link" href="nosotros.html">La Maison</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          
+            <a href="login.html" class="text-dark"><i class="bi bi-person fs-5"></i></a>
+          
+
+          <a href="cesta.html" class="position-relative text-dark">
+            <i class="bi bi-bag fs-5"></i>
+            
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1">
+    
+
+<div class="bg-light py-4 border-bottom">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2 text-uppercase text-muted">
+        <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none text-muted">Home</a></li>
+        <li class="breadcrumb-item active">Collection</li>
+      </ol>
+    </nav>
+    <h1 class="h3 fw-bold m-0">Full catalogue</h1>
+    <span class="text-muted small"><span id="total">24</span> pieces available</span>
+  </div>
+</div>
+
+<section class="container py-5">
+  <div class="row">
+    
+    <div class="col-lg-3 mb-5">
+      <div class="card border-0 shadow-sm p-4 sticky-top" style="top: 100px; z-index: 900;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold m-0">Filters</h5>
+          <a href="catalogo.html" class="small text-danger text-decoration-none">Clear all</a>
+        </div>
+
+        <form action="catalogo.html" method="get">
+          
+          <div class="mb-4">
+            <h6 class="fw-bold text-uppercase small mb-2">Brand</h6>
+            <select name="brand" class="form-select form-select-sm" onchange="this.form.submit()">
+              <option value="">All brands</option>
+              
+                <option value="Alba Nera" >Alba Nera</option>
+              
+                <option value="Cierzo" >Cierzo</option>
+              
+                <option value="Fjordur" >Fjordur</option>
+              
+                <option value="Meridiano" >Meridiano</option>
+              
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <h6 class="fw-bold text-uppercase small mb-2">Movement</h6>
+            
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="mechanism" value="Automático" id="mec_1" 
+                      onchange="this.form.submit()">
+              <label class="form-check-label small" for="mec_1">Automatic</label>
+            </div>
+            
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="mechanism" value="Cuarzo" id="mec_2" 
+                      onchange="this.form.submit()">
+              <label class="form-check-label small" for="mec_2">Quartz</label>
+            </div>
+            
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="mechanism" value="Manual" id="mec_3" 
+                      onchange="this.form.submit()">
+              <label class="form-check-label small" for="mec_3">Manual</label>
+            </div>
+            
+          </div>
+
+          <div class="mb-4">
+            <h6 class="fw-bold text-uppercase small mb-2">Case material</h6>
+            <select name="material" class="form-select form-select-sm" onchange="this.form.submit()">
+              <option value="">Any</option>
+              
+                <option value="Acero" >Steel</option>
+              
+                <option value="Oro rosa" >Rose gold</option>
+              
+                <option value="Platino" >Platinum</option>
+              
+                <option value="Titanio" >Titanium</option>
+              
+            </select>
+          </div>
+
+          <div class="mb-3">
+             <h6 class="fw-bold text-uppercase small mb-2">Price (€)</h6>
+             <div class="input-group input-group-sm mb-2">
+               <input type="number" name="min_price" class="form-control" placeholder="Min" value="">
+               <input type="number" name="max_price" class="form-control" placeholder="Max" value="">
+             </div>
+             <button type="submit" class="btn btn-dark btn-sm w-100">Apply range</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-9">
+      
+      
+
+        <div class="row g-4">
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Cierzo" data-mechanism="Cuarzo" data-material="Titanio" data-price="1300.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/cierzo-2.svg" alt="Dune" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                    <span class="position-absolute top-0 start-0 m-3 badge bg-success text-white text-uppercase" style="font-size:0.65rem; letter-spacing:1px;">Certified</span>
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Cierzo</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Dune">Dune</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">1.300,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Fjordur" data-mechanism="Cuarzo" data-material="Titanio" data-price="1620.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/fjordur-2.svg" alt="Dune" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Fjordur</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Dune">Dune</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">1.620,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Meridiano" data-mechanism="Cuarzo" data-material="Titanio" data-price="1890.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/meridiano-2.svg" alt="Dune" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Meridiano</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Dune">Dune</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">1.890,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Alba Nera" data-mechanism="Cuarzo" data-material="Titanio" data-price="2740.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/alba-nera-2.svg" alt="Dune" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Alba Nera</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Dune">Dune</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">2.740,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Cierzo" data-mechanism="Automático" data-material="Acero" data-price="2900.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/cierzo-1.svg" alt="Horizon 38" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                    <span class="position-absolute top-0 start-0 m-3 badge bg-success text-white text-uppercase" style="font-size:0.65rem; letter-spacing:1px;">Certified</span>
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Cierzo</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Horizon 38">Horizon 38</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">2.900,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Fjordur" data-mechanism="Automático" data-material="Acero" data-price="3600.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/fjordur-1.svg" alt="Horizon 38" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Fjordur</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Horizon 38">Horizon 38</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">3.600,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Meridiano" data-mechanism="Automático" data-material="Acero" data-price="4200.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/meridiano-1.svg" alt="Horizon 38" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Meridiano</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Horizon 38">Horizon 38</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">4.200,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Cierzo" data-mechanism="Automático" data-material="Acero" data-price="5510.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/cierzo-3.svg" alt="Regatta Chrono" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                    <span class="position-absolute top-0 start-0 m-3 badge bg-success text-white text-uppercase" style="font-size:0.65rem; letter-spacing:1px;">Certified</span>
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Cierzo</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Regatta Chrono">Regatta Chrono</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">5.510,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Alba Nera" data-mechanism="Automático" data-material="Acero" data-price="6100.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/alba-nera-1.svg" alt="Horizon 38" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Alba Nera</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Horizon 38">Horizon 38</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">6.100,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Fjordur" data-mechanism="Automático" data-material="Acero" data-price="6840.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/fjordur-3.svg" alt="Regatta Chrono" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Fjordur</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Regatta Chrono">Regatta Chrono</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">6.840,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Cierzo" data-mechanism="Automático" data-material="Titanio" data-price="7540.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/cierzo-4.svg" alt="Lookout GMT" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                    <span class="position-absolute top-0 start-0 m-3 badge bg-success text-white text-uppercase" style="font-size:0.65rem; letter-spacing:1px;">Certified</span>
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Cierzo</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Lookout GMT">Lookout GMT</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">7.540,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Meridiano" data-mechanism="Automático" data-material="Acero" data-price="7980.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/meridiano-3.svg" alt="Regatta Chrono" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Meridiano</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Regatta Chrono">Regatta Chrono</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">7.980,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Fjordur" data-mechanism="Automático" data-material="Titanio" data-price="9360.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/fjordur-4.svg" alt="Lookout GMT" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Fjordur</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Lookout GMT">Lookout GMT</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">9.360,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Meridiano" data-mechanism="Automático" data-material="Titanio" data-price="10920.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/meridiano-4.svg" alt="Lookout GMT" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Meridiano</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Lookout GMT">Lookout GMT</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">10.920,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Alba Nera" data-mechanism="Automático" data-material="Acero" data-price="11590.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/alba-nera-3.svg" alt="Regatta Chrono" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Alba Nera</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Regatta Chrono">Regatta Chrono</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">11.590,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Cierzo" data-mechanism="Manual" data-material="Oro rosa" data-price="15080.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/cierzo-5.svg" alt="Manual Classic" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                    <span class="position-absolute top-0 start-0 m-3 badge bg-success text-white text-uppercase" style="font-size:0.65rem; letter-spacing:1px;">Certified</span>
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Cierzo</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Manual Classic">Manual Classic</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">15.080,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Alba Nera" data-mechanism="Automático" data-material="Titanio" data-price="15860.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/alba-nera-4.svg" alt="Lookout GMT" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Alba Nera</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Lookout GMT">Lookout GMT</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">15.860,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Fjordur" data-mechanism="Manual" data-material="Oro rosa" data-price="18720.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/fjordur-5.svg" alt="Manual Classic" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Fjordur</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Manual Classic">Manual Classic</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">18.720,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Meridiano" data-mechanism="Manual" data-material="Oro rosa" data-price="21840.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/meridiano-5.svg" alt="Manual Classic" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Meridiano</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Manual Classic">Manual Classic</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">21.840,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Alba Nera" data-mechanism="Manual" data-material="Oro rosa" data-price="31720.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/alba-nera-5.svg" alt="Manual Classic" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Alba Nera</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Manual Classic">Manual Classic</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">31.720,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Cierzo" data-mechanism="Manual" data-material="Platino" data-price="39150.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/cierzo-6.svg" alt="Moon Phase Eclipse" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                    <span class="position-absolute top-0 start-0 m-3 badge bg-success text-white text-uppercase" style="font-size:0.65rem; letter-spacing:1px;">Certified</span>
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Cierzo</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Moon Phase Eclipse">Moon Phase Eclipse</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">39.150,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Fjordur" data-mechanism="Manual" data-material="Platino" data-price="48600.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/fjordur-6.svg" alt="Moon Phase Eclipse" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Fjordur</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Moon Phase Eclipse">Moon Phase Eclipse</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">48.600,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Meridiano" data-mechanism="Manual" data-material="Platino" data-price="56700.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/meridiano-6.svg" alt="Moon Phase Eclipse" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Meridiano</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Moon Phase Eclipse">Moon Phase Eclipse</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">56.700,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="Alba Nera" data-mechanism="Manual" data-material="Platino" data-price="82350.0">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="../static/img/alba-nera-6.svg" alt="Moon Phase Eclipse" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='../static/img/no-image.svg';">
+                  
+                  
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">Alba Nera</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="Moon Phase Eclipse">Moon Phase Eclipse</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">82.350,00€</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="#cesta" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Add to basket
+                 </a>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+
+        
+
+      
+    </div>
+  </div>
+</section>
+
+
+  </main>
+
+  <footer class="pt-5 pb-3 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5>LUNARIA</h5>
+          <p>A fictional shop built to practise Flask and MongoDB.</p>
+        </div>
+        <div class="col-md-2">
+          <h5>Explore</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="catalogo.html">New in</a></li>
+            <li class="mb-2"><a href="catalogo.html?brand=Cierzo">Cierzo</a></li>
+            <li class="mb-2"><a href="catalogo.html?brand=Meridiano">Meridiano</a></li>
+            <li class="mb-2"><a href="subastas.html">Upcoming auctions</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Customer service</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="contacto.html">Contact</a></li>
+            <li class="mb-2"><a href="#">Shipping and returns</a></li>
+            <li class="mb-2"><a href="tasacion.html">Free valuation</a></li>
+            <li class="mb-2"><a href="#">Warranty</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Newsletter</h5>
+          <form action="#" class="mt-3">
+            <div class="input-group">
+              <input type="email" class="form-control bg-dark border-secondary text-white" placeholder="Your email...">
+              <button class="btn btn-outline-light" type="button">OK</button>
+            </div>
+          </form>
+          <div class="mt-4 fs-5">
+            <a href="#" class="me-3"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary mt-5 mb-3">
+      <div class="text-center small opacity-50">
+        &copy; 2025 Lunaria. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/js/site.js"></script>
+  
+<script>
+    // Función para animar el corazón de "Me gusta"
+    function toggleHeart(btn, e) {
+        // 1. Evitamos que el clic en el corazón abra el enlace del reloj
+        e.preventDefault(); 
+        e.stopPropagation();
+        
+        // 2. Buscamos el icono dentro del botón
+        const icon = btn.querySelector("i");
+        
+        // 3. Comprobamos si está vacío o lleno
+        if (icon.classList.contains("bi-heart")) {
+            // --- ESTADO: DAR LIKE ---
+            icon.classList.remove("bi-heart");       // Quita corazón vacío
+            icon.classList.add("bi-heart-fill");     // Pone corazón lleno
+            icon.classList.add("text-danger");       // Lo pone rojo
+            
+            // Pequeña animación de latido (escala)
+            icon.style.transition = "transform 0.2s";
+            icon.style.transform = "scale(1.4)";
+            setTimeout(() => icon.style.transform = "scale(1)", 200);
+            
+        } else {
+            // --- ESTADO: QUITAR LIKE ---
+            icon.classList.remove("bi-heart-fill");  // Quita corazón lleno
+            icon.classList.remove("text-danger");    // Quita el rojo
+            icon.classList.add("bi-heart");          // Pone corazón vacío
+        }
+    }
+</script>
+
+  
+<script>
+document.querySelectorAll("form[method=post i]").forEach(f => { f.removeAttribute("onsubmit"); f.addEventListener("submit", e => { e.preventDefault(); aviso("Demo: no data is sent"); }); });
+document.querySelectorAll('a[href="#cesta"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); aviso("Added to basket (demo)"); }));
+const piezas = document.querySelectorAll(".pieza");
+if (piezas.length) {
+  const q = new URLSearchParams(location.search), v = k => (q.get(k) || "").toLowerCase();
+  let n = 0;
+  piezas.forEach(p => {
+    const d = p.dataset, ok = ["brand", "mechanism", "material"].every(k => !v(k) || d[k].toLowerCase() === v(k)) && (!v("min_price") || +d.price >= +v("min_price")) && (!v("max_price") || +d.price <= +v("max_price"));
+    p.hidden = !ok; n += ok;
+  });
+  document.getElementById("total").textContent = n;
+  for (const [k, x] of q) document.querySelectorAll(`[name="${k}"]`).forEach(e => { if (e.type === "radio") e.checked = e.value === x; else e.value = x; });
+}
+</script><a id="idioma" href="../catalogo.html" lang="es" style="position:fixed;right:16px;bottom:72px;z-index:2000;background:#fff;color:#111;border:2px solid #111;padding:.5rem .9rem;font:600 15px sans-serif;text-decoration:none">Español</a></body>
+</html>
