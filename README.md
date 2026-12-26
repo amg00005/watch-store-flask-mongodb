@@ -1,3 +1,5 @@
+[English](README.en.md) · **Español**
+
 <p align="center"><img src="assets/cabecera.svg" alt="Reloj en marcha" width="100%"></p>
 
 # Lunaria: tienda de relojes con Flask y MongoDB
