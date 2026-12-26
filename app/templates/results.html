@@ -1,0 +1,183 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<div class="bg-light py-4 border-bottom">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2 text-uppercase text-muted">
+        <li class="breadcrumb-item"><a href="{{ url_for('home') }}" class="text-decoration-none text-muted">Home</a></li>
+        <li class="breadcrumb-item active">Colección</li>
+      </ol>
+    </nav>
+    <h1 class="h3 fw-bold m-0">Catálogo Completo</h1>
+    <span class="text-muted small"><span id="total">{{ total }}</span> piezas disponibles</span>
+  </div>
+</div>
+
+<section class="container py-5">
+  <div class="row">
+    
+    <div class="col-lg-3 mb-5">
+      <div class="card border-0 shadow-sm p-4 sticky-top" style="top: 100px; z-index: 900;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold m-0">Filtros</h5>
+          <a href="{{ url_for('search') }}" class="small text-danger text-decoration-none">Borrar todo</a>
+        </div>
+
+        <form action="{{ url_for('search') }}" method="get">
+          
+          <div class="mb-4">
+            <h6 class="fw-bold text-uppercase small mb-2">Marca</h6>
+            <select name="brand" class="form-select form-select-sm" onchange="this.form.submit()">
+              <option value="">Todas las marcas</option>
+              {% for b in brands %}
+                <option value="{{ b }}" {% if brand == b %}selected{% endif %}>{{ b }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <h6 class="fw-bold text-uppercase small mb-2">Mecanismo</h6>
+            {% for m in mechanisms %}
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="mechanism" value="{{ m }}" id="mec_{{ loop.index }}" 
+                     {% if mechanism == m %}checked{% endif %} onchange="this.form.submit()">
+              <label class="form-check-label small" for="mec_{{ loop.index }}">{{ m }}</label>
+            </div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-4">
+            <h6 class="fw-bold text-uppercase small mb-2">Material Caja</h6>
+            <select name="material" class="form-select form-select-sm" onchange="this.form.submit()">
+              <option value="">Cualquiera</option>
+              {% for mat in materials %}
+                <option value="{{ mat }}" {% if material == mat %}selected{% endif %}>{{ mat }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3">
+             <h6 class="fw-bold text-uppercase small mb-2">Precio (€)</h6>
+             <div class="input-group input-group-sm mb-2">
+               <input type="number" name="min_price" class="form-control" placeholder="Mín" value="{{ min_price }}">
+               <input type="number" name="max_price" class="form-control" placeholder="Máx" value="{{ max_price }}">
+             </div>
+             <button type="submit" class="btn btn-dark btn-sm w-100">Aplicar Rango</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-9">
+      
+      {% if items|length == 0 %}
+        <div class="text-center py-5 my-5 bg-light rounded-3">
+          <i class="bi bi-search display-1 text-muted opacity-25"></i>
+          <h3 class="mt-4 fw-light">No encontramos relojes</h3>
+          <p class="text-muted">Prueba a relajar los filtros o busca otra marca.</p>
+          <a href="{{ url_for('search') }}" class="btn btn-dark mt-2">Ver todo el catálogo</a>
+        </div>
+      {% else %}
+
+        <div class="row g-4">
+          {% for i in items %}
+          <div class="col-12 col-sm-6 col-md-4 pieza" data-brand="{{ i.brand }}" data-mechanism="{{ i.mecanismo }}" data-material="{{ i.material_caja }}" data-price="{{ i.price }}">
+            
+            <div class="watch-pro-card h-100 d-flex flex-column position-relative">
+              
+              <button class="btn btn-link position-absolute top-0 end-0 p-3 text-dark btn-wishlist shadow-none" 
+                      style="z-index: 10;" 
+                      onclick="toggleHeart(this, event)">
+                  <i class="bi bi-heart fs-5 transition-all"></i>
+              </button>
+
+              <div class="flex-grow-1">
+                
+                <div class="watch-media d-flex align-items-center justify-content-center bg-light p-4" style="height: 280px; position:relative;">
+                  
+                  <img src="{{ i.image }}" alt="{{ i.name }}" 
+                       style="max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply;"
+                       onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/no-image.svg') }}';">
+                  
+                  {% if i.price > 100000 %}
+                    <span class="position-absolute top-0 start-0 m-3 badge bg-black text-white text-uppercase" style="font-size:0.65rem; letter-spacing:1px;">Alta Colección</span>
+                  {% elif i.brand == 'Cierzo' %}
+                    <span class="position-absolute top-0 start-0 m-3 badge bg-success text-white text-uppercase" style="font-size:0.65rem; letter-spacing:1px;">Certificado</span>
+                  {% endif %}
+                </div>
+
+                <div class="p-3 pt-4">
+                  <div class="text-muted text-uppercase small" style="letter-spacing: 1px;">{{ i.brand }}</div>
+                  <h6 class="fw-bold text-dark text-truncate mb-2" title="{{ i.name }}">{{ i.name }}</h6>
+                  
+                  <div class="d-flex justify-content-between align-items-center mt-3 border-top pt-3">
+                    <span class="fs-5 fw-bold" style="color: #D4AF37;">{{ i.price|money }}</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="px-3 pb-4">
+                 <a href="{{ url_for('add_to_cart', watch_id=i.sid) }}" class="btn btn-outline-dark w-100 rounded-0 text-uppercase small fw-bold" style="letter-spacing: 1px;">
+                   Añadir a la cesta
+                 </a>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        {% if pages > 1 %}
+        <nav class="mt-5 d-flex justify-content-center">
+          <ul class="pagination">
+            <li class="page-item {{ 'disabled' if page == 1 }}">
+              <a class="page-link border-0 text-dark" href="{{ url_for('search', page=page-1, brand=brand, mechanism=mechanism, material=material, min_price=min_price, max_price=max_price) }}">&laquo; Anterior</a>
+            </li>
+            <li class="page-item disabled"><span class="page-link border-0 fw-bold bg-transparent text-dark mx-2">Página {{ page }} de {{ pages }}</span></li>
+            <li class="page-item {{ 'disabled' if page == pages }}">
+              <a class="page-link border-0 text-dark" href="{{ url_for('search', page=page+1, brand=brand, mechanism=mechanism, material=material, min_price=min_price, max_price=max_price) }}">Siguiente &raquo;</a>
+            </li>
+          </ul>
+        </nav>
+        {% endif %}
+
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Función para animar el corazón de "Me gusta"
+    function toggleHeart(btn, e) {
+        // 1. Evitamos que el clic en el corazón abra el enlace del reloj
+        e.preventDefault(); 
+        e.stopPropagation();
+        
+        // 2. Buscamos el icono dentro del botón
+        const icon = btn.querySelector("i");
+        
+        // 3. Comprobamos si está vacío o lleno
+        if (icon.classList.contains("bi-heart")) {
+            // --- ESTADO: DAR LIKE ---
+            icon.classList.remove("bi-heart");       // Quita corazón vacío
+            icon.classList.add("bi-heart-fill");     // Pone corazón lleno
+            icon.classList.add("text-danger");       // Lo pone rojo
+            
+            // Pequeña animación de latido (escala)
+            icon.style.transition = "transform 0.2s";
+            icon.style.transform = "scale(1.4)";
+            setTimeout(() => icon.style.transform = "scale(1)", 200);
+            
+        } else {
+            // --- ESTADO: QUITAR LIKE ---
+            icon.classList.remove("bi-heart-fill");  // Quita corazón lleno
+            icon.classList.remove("text-danger");    // Quita el rojo
+            icon.classList.add("bi-heart");          // Pone corazón vacío
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "_base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-texto">
+    <h1>Lunaria</h1>
+    <p>Relojería de colección. Piezas únicas, con su historia completa.</p>
+    <div>
+      <a href="{{ url_for('search') }}" class="btn btn-light btn-lg me-2">Explorar relojes</a>
+      <a href="{{ url_for('tasacion_y_compra') }}" class="btn btn-outline-light btn-lg">Tasar un reloj</a>
+    </div>
+  </div>
+  <svg class="hero-reloj" viewBox="0 0 600 600" role="img" aria-label="Reloj que marca tu hora actual">
+    <circle cx="300" cy="300" r="286" fill="none" stroke="#e8dcc0" stroke-opacity=".35"/>
+    <g id="marcas" stroke="#e8dcc0"></g>
+    <circle cx="300" cy="420" r="62" fill="#081410"/>
+    <circle cx="300" cy="420" r="38" fill="#f1e6c8"/>
+    <circle id="sombra" cx="318" cy="412" r="37" fill="#081410"/>
+    <g stroke="#f7f1e2" stroke-linecap="round">
+      <path id="h" d="M300 300V168" stroke-width="13"/>
+      <path id="m" d="M300 300V84" stroke-width="7"/>
+    </g>
+    <path id="s" d="M300 344V54" stroke="#e2542d" stroke-width="3"/>
+    <circle cx="300" cy="300" r="11" fill="#e2542d"/>
+  </svg>
+</section>
+
+<section class="container py-5" data-reveal>
+  <h2 class="titulo mb-4">Relojes destacados</h2>
+  <div class="row g-4">
+    {% for w in featured %}
+      <div class="col-6 col-lg-3">
+        <div class="watch-pro-card h-100 d-flex flex-column">
+          <div class="watch-media bg-light p-4"><img src="{{ w.image }}" class="w-100" alt="{{ w.brand }} {{ w.name }}"></div>
+          <div class="p-3 flex-grow-1">
+            <div class="small text-muted">{{ w.brand }}</div>
+            <h3 class="h6 fw-bold">{{ w.name }}</h3>
+            <div class="fw-semibold">{{ (w.price or 0)|money }}</div>
+          </div>
+          <a href="{{ url_for('add_to_cart', watch_id=w.sid) }}" class="btn btn-dark rounded-0">Añadir a la cesta</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const NS = "http://www.w3.org/2000/svg", g = document.getElementById("marcas");
+  for (let i = 0; i < 60; i++) {
+    const l = document.createElementNS(NS, "path"), hora = i % 5 === 0;
+    l.setAttribute("d", `M300 32V${hora ? 66 : 44}`);
+    l.setAttribute("stroke-width", hora ? 6 : 1.5);
+    l.setAttribute("transform", `rotate(${i * 6} 300 300)`);
+    g.appendChild(l);
+  }
+  const giro = (id, a) => document.getElementById(id).setAttribute("transform", `rotate(${a} 300 300)`);
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function hora() {
+    const d = new Date(), s = d.getSeconds() + (quieto ? 0 : d.getMilliseconds() / 1000), m = d.getMinutes() + s / 60, h = d.getHours() % 12 + m / 60;
+    giro("h", h * 30); giro("m", m * 6); giro("s", s * 6);
+    quieto ? setTimeout(hora, 1000) : requestAnimationFrame(hora);
+  }
+  hora();
+</script>
+{% endblock %}

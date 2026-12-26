@@ -1,0 +1,37 @@
+{% extends "_base.html" %}
+{% block content %}
+
+<section class="container py-5" style="max-width:640px;">
+  <h1 class="h3 mb-4">Crear cuenta</h1>
+
+  {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" class="card border-0 shadow-sm p-4">
+    <div class="mb-3">
+      <label class="form-label">Nombre y apellidos</label>
+      <input type="text" name="nombre" class="form-control" required
+             value="{{ nombre or '' }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" name="email" class="form-control" required
+             value="{{ email or '' }}">
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Contraseña</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Repite la contraseña</label>
+        <input type="password" name="password2" class="form-control" required>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-dark w-100">Registrarme</button>
+  </form>
+</section>
+
+{% endblock %}

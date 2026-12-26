@@ -1,0 +1,149 @@
+{% extends "_base.html" %}
+{% block content %}
+
+<!-- HERO PRINCIPAL -->
+<section class="container py-5">
+  <div class="row align-items-center g-5">
+
+    <div class="col-lg-6">
+      <h1 class="display-5 fw-semibold mb-3">Sobre nosotros</h1>
+      <p class="lead text-muted">
+        Somos especialistas en relojería de colección con más de una década de experiencia
+        en compra, venta y tasación de piezas modernas y vintage.
+      </p>
+
+      <p class="mb-4">
+        Trabajamos con transparencia, conocimiento y pasión por la alta relojería.
+      </p>
+
+      <div class="d-flex gap-3 mt-4">
+        <a class="btn btn-dark btn-lg btn-anim" href="{{ url_for('search') }}">
+          Ver relojes
+        </a>
+
+        <a class="btn btn-outline-dark btn-lg btn-anim"
+           href="{{ url_for('tasacion_y_compra') }}">
+          Tasación gratuita
+        </a>
+      </div>
+
+      <a href="{{ url_for('contacto') }}" class="btn-link-anim d-inline-block mt-3">
+        Hablar con un experto →
+      </a>
+    </div>
+
+    
+
+  </div>
+</section>
+
+<hr class="my-5">
+
+<!-- NUESTRA HISTORIA -->
+<section class="container py-4">
+  <div class="row g-5 align-items-center">
+    <div class="col-lg-6">
+      <h2 class="fw-semibold mb-3">Nuestra historia</h2>
+      <p class="text-muted">
+        Nacimos con una misión clara: acercar la alta relojería a los apasionados y coleccionistas,
+        ofreciendo un servicio seguro, profesional y totalmente transparente.
+      </p>
+      <p class="text-muted">
+        Desde nuestros inicios, hemos trabajado con miles de clientes, ampliando nuestra red de proveedores
+        y colaboradores internacionales para garantizar siempre piezas auténticas y en el mejor estado posible.
+      </p>
+    </div>
+
+    
+  </div>
+</section>
+
+<hr class="my-5">
+
+<!-- POR QUÉ ELEGIRNOS -->
+<section class="container py-5">
+  <h2 class="fw-semibold text-center mb-4">¿Por qué elegirnos?</h2>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="p-4 rounded-4 shadow-sm h-100 why-box">
+        <i class="bi bi-shield-check fs-2 mb-3 text-dark"></i>
+        <h5>Autenticidad garantizada</h5>
+        <p class="text-muted">Todos nuestros relojes pasan una verificación experta y documentación completa.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-4 rounded-4 shadow-sm h-100 why-box">
+        <i class="bi bi-people fs-2 mb-3 text-dark"></i>
+        <h5>Asesoramiento personalizado</h5>
+        <p class="text-muted">Te acompañamos en todo el proceso de compra, tasación o venta.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-4 rounded-4 shadow-sm h-100 why-box">
+        <i class="bi bi-cash-coin fs-2 mb-3 text-dark"></i>
+        <h5>Mejores precios del mercado</h5>
+        <p class="text-muted">Trabajamos sin intermediarios para ofrecerte condiciones más competitivas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="my-5">
+
+<!-- CIFRAS Y CONFIANZA -->
+<section class="container text-center py-5">
+  <h2 class="fw-semibold mb-4">Confianza demostrada</h2>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="p-4 rounded-4 shadow-sm">
+        <h3 class="display-6 fw-bold mb-0">10+</h3>
+        <p class="text-muted mt-2">Años de experiencia</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-4 rounded-4 shadow-sm">
+        <h3 class="display-6 fw-bold mb-0">3000+</h3>
+        <p class="text-muted mt-2">Clientes satisfechos</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="p-4 rounded-4 shadow-sm">
+        <h3 class="display-6 fw-bold mb-0">100%</h3>
+        <p class="text-muted mt-2">Autenticidad certificada</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="my-5">
+
+<!-- UBICACIONES -->
+<section class="container py-5">
+  <h2 class="fw-semibold mb-4 text-center">Nuestras boutiques</h2>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="p-4 rounded-4 shadow-sm h-100">
+        <h4>Madrid</h4>
+        <p class="text-muted">Dirección ficticia</p>
+        <a href="{{ url_for('contacto') }}" class="btn btn-outline-dark btn-anim">Pedir cita</a>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="p-4 rounded-4 shadow-sm h-100">
+        <h4>Valladolid</h4>
+        <p class="text-muted">Dirección ficticia</p>
+        <a href="{{ url_for('contacto') }}" class="btn btn-outline-dark btn-anim">Pedir cita</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

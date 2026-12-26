@@ -1,0 +1,105 @@
+{% extends "_base.html" %}
+{% block content %}
+
+<div class="bg-dark text-white py-5 mb-4">
+  <div class="container">
+    <h1 class="fw-light">Panel de Control <span class="fw-bold">Admin</span></h1>
+    <p class="text-white-50">Resumen de actividad y gestión de usuarios.</p>
+  </div>
+</div>
+
+<div class="container mb-5">
+  
+  <div class="row g-4 mb-5">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small text-uppercase fw-bold">Usuarios Totales</div>
+          <h2 class="display-6 fw-bold my-2">{{ users|length }}</h2>
+          <div class="text-success small"><i class="bi bi-arrow-up"></i> Activos</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small text-uppercase fw-bold">Visitas Hoy</div>
+          <h2 class="display-6 fw-bold my-2">1,240</h2>
+          <div class="text-success small"><i class="bi bi-graph-up"></i> +12% vs ayer</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small text-uppercase fw-bold">Ventas Mes</div>
+          <h2 class="display-6 fw-bold my-2">85k €</h2>
+          <div class="text-muted small">Objetivo: 100k €</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100 bg-primary text-white">
+        <div class="card-body">
+          <div class="text-white-50 small text-uppercase fw-bold">Acciones</div>
+          <div class="d-grid gap-2 mt-3">
+            <a href="{{ url_for('admin_products') }}" class="btn btn-light btn-sm text-primary fw-bold">Gestión de Productos</a>
+            <button class="btn btn-outline-light btn-sm">Ver Pedidos</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3">
+      <h5 class="m-0 fw-bold">Últimos Registros</h5>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4">Usuario</th>
+            <th>Rol</th>
+            <th>Fecha de Alta</th>
+            <th>Estado</th>
+            <th class="text-end pe-4">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td class="ps-4">
+              <div class="d-flex align-items-center">
+                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center me-3" style="width:40px; height:40px;">
+                  <span class="fw-bold text-muted">{{ u.nombre[0]|upper }}</span>
+                </div>
+                <div>
+                  <div class="fw-bold text-dark">{{ u.nombre }}</div>
+                  <div class="small text-muted">{{ u.email }}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              {% if u.role == 'super' or u.role == 'admin' %}
+                <span class="badge bg-dark">ADMIN</span>
+              {% else %}
+                <span class="badge bg-light text-dark border">CLIENTE</span>
+              {% endif %}
+            </td>
+            <td class="text-muted small">
+              {{ u.created_at.strftime("%d %b %Y") if u.created_at else "—" }}
+            </td>
+            <td><span class="badge bg-success-subtle text-success rounded-pill">Activo</span></td>
+            <td class="text-end pe-4">
+              <button class="btn btn-sm btn-light text-muted"><i class="bi bi-three-dots-vertical"></i></button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

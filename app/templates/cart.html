@@ -1,0 +1,112 @@
+{% extends "_base.html" %}
+{% block content %}
+
+<h1 class="h4 mb-4">Tu cesta</h1>
+
+{% if items %}
+<form action="{{ url_for('cart_update') }}" method="post">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead class="table-light">
+        <tr>
+          <th style="width:72px;">Foto</th>
+          <th>Producto</th>
+          <th style="width:140px;" class="text-end">Precio</th>
+          <th style="width:160px;" class="text-center">Cantidad</th>
+          <th style="width:160px;" class="text-end">Importe</th>
+          <th style="width:80px;"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for it in items %}
+        <tr>
+          <td>
+            {% if it.image %}
+              <img src="{{ it.image }}" alt="" class="img-thumbnail" style="width:64px;height:64px;object-fit:cover;">
+            {% endif %}
+          </td>
+          <td>
+            <div class="fw-semibold mb-1">{{ it.brand }}</div>
+            <div class="small text-muted">{{ it.name }}</div>
+            {% if it.url %}
+              <div class="small"><a href="{{ it.url }}" target="_blank" rel="noopener">Ver ficha</a></div>
+            {% endif %}
+          </td>
+          <td class="text-end">{{ it.price|money }}</td>
+          <td class="text-center">
+            <div class="input-group input-group-sm justify-content-center" style="max-width:140px;margin:0 auto;">
+              <button class="btn btn-outline-secondary qty-minus" type="button" data-target="qty_{{ it.sid }}">−</button>
+              <input type="number" min="0" class="form-control text-center" name="qty_{{ it.sid }}" id="qty_{{ it.sid }}" value="{{ it.qty }}">
+              <button class="btn btn-outline-secondary qty-plus" type="button" data-target="qty_{{ it.sid }}">+</button>
+            </div>
+          </td>
+          <td class="text-end fw-semibold">{{ it.line_total|money }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-danger" href="{{ url_for('cart_remove', watch_id=it.sid) }}" title="Eliminar">
+              <i class="bi bi-trash"></i>
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3"></td>
+          <td class="text-end text-muted">Subtotal</td>
+          <td class="text-end fw-semibold">{{ subtotal|money }}</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td colspan="3"></td>
+          <td class="text-end text-muted">IVA (21%)</td>
+          <td class="text-end fw-semibold">{{ iva|money }}</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td colspan="3"></td>
+          <td class="text-end">Total</td>
+          <td class="text-end fs-5 fw-bold">{{ total|money }}</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 justify-content-between mt-3">
+    <div class="d-flex gap-2">
+      <a href="{{ url_for('cart_clear') }}" class="btn btn-outline-secondary">Vaciar cesta</a>
+      <a href="{{ url_for('search') }}" class="btn btn-outline-dark">Seguir comprando</a>
+    </div>
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-dark">Actualizar cantidades</button>
+      <a href="#" class="btn btn-primary disabled" title="Pronto">Proceder al pago</a>
+    </div>
+  </div>
+</form>
+{% else %}
+  <div class="alert alert-info">Tu cesta está vacía.</div>
+  <a href="{{ url_for('search') }}" class="btn btn-dark">Explorar relojes</a>
+{% endif %}
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.qty-minus').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.target;
+      const input = document.getElementById(id);
+      const val = Math.max(0, parseInt(input.value || '0', 10) - 1);
+      input.value = val;
+    });
+  });
+  document.querySelectorAll('.qty-plus').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.target;
+      const input = document.getElementById(id);
+      const val = Math.max(0, parseInt(input.value || '0', 10) + 1);
+      input.value = val;
+    });
+  });
+});
+</script>
+
+{% endblock %}

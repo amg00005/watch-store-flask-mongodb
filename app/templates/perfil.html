@@ -1,0 +1,16 @@
+{% extends "_base.html" %}
+{% block content %}
+
+<section class="container py-5">
+  <h1 class="h3 mb-3">Mi cuenta</h1>
+
+  {% if current_user %}
+    <p class="mb-1"><strong>Nombre:</strong> {{ current_user.nombre }}</p>
+    <p class="mb-1"><strong>Email:</strong> {{ current_user.email }}</p>
+    <p class="mb-3"><strong>Rol:</strong> {{ current_user.role|upper }}</p>
+  {% endif %}
+
+  <a href="{{ url_for('logout') }}" class="btn btn-outline-dark">Cerrar sesión</a>
+</section>
+
+{% endblock %}

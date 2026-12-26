@@ -1,0 +1,159 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<div class="bg-light py-5 text-center">
+  <div class="container">
+    <h1 class="h3 fw-bold mb-2">Vende o Tasa tu Reloj</h1>
+    <p class="text-muted mx-auto" style="max-width: 600px;">
+      Obtén una valoración gratuita en 24h. Nuestros expertos certifican y compran piezas de alta gama al mejor precio del mercado.
+    </p>
+  </div>
+</div>
+
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      
+      <div class="card border-0 shadow-lg overflow-hidden rounded-4">
+        
+        <div class="progress" style="height: 6px;">
+          <div class="progress-bar bg-dark" id="progressBar" role="progressbar" style="width: 33%"></div>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+          
+          {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+          {% endif %}
+
+          <form action="{{ url_for('tasacion_y_compra') }}" method="POST" id="formTasacion">
+            
+            <div id="step1" class="form-step">
+              <h4 class="fw-bold mb-4">1. Datos del Reloj</h4>
+              
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold small text-uppercase">Marca *</label>
+                  <select name="marca" class="form-select form-select-lg" required>
+                    <option value="">Selecciona...</option>
+                    <option>Rolex</option>
+                    <option>Patek Philippe</option>
+                    <option>Audemars Piguet</option>
+                    <option>Omega</option>
+                    <option>Cartier</option>
+                    <option>Otro</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold small text-uppercase">Modelo *</label>
+                  <input type="text" name="modelo" class="form-control form-control-lg" placeholder="Ej: Submariner" required>
+                </div>
+                <div class="col-md-6">
+                   <label class="form-label fw-bold small text-uppercase">Año (Aprox)</label>
+                   <input type="number" name="ano" class="form-control form-control-lg" placeholder="Ej: 2018">
+                </div>
+                <div class="col-md-6">
+                   <label class="form-label fw-bold small text-uppercase">Precio esperado (€)</label>
+                   <input type="number" name="precio_deseado" class="form-control form-control-lg" placeholder="Opcional">
+                </div>
+              </div>
+
+              <div class="mt-4 text-end">
+                <button type="button" class="btn btn-dark btn-lg px-4" onclick="nextStep(2)">Siguiente &raquo;</button>
+              </div>
+            </div>
+
+            <div id="step2" class="form-step d-none">
+              <h4 class="fw-bold mb-4">2. Estado y Accesorios</h4>
+              
+              <div class="mb-3">
+                <label class="form-label fw-bold small text-uppercase">Estado de conservación</label>
+                <select name="estado" class="form-select form-select-lg">
+                  <option>Nuevo (Sin usar)</option>
+                  <option selected>Excelente (Poco uso)</option>
+                  <option>Bueno (Marcas de uso visibles)</option>
+                  <option>Para restaurar</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                 <label class="form-label fw-bold small text-uppercase">¿Tienes la caja y papeles?</label>
+                 <div class="d-flex gap-3 mt-1">
+                    <div class="form-check border rounded p-3 flex-fill">
+                      <input class="form-check-input" type="radio" name="full_set" id="set_si" value="si" checked>
+                      <label class="form-check-label w-100" for="set_si">Sí, tengo todo (Full Set)</label>
+                    </div>
+                    <div class="form-check border rounded p-3 flex-fill">
+                      <input class="form-check-input" type="radio" name="full_set" id="set_no" value="no">
+                      <label class="form-check-label w-100" for="set_no">No, solo el reloj</label>
+                    </div>
+                 </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-bold small text-uppercase">Descripción / Notas</label>
+                <textarea name="descripcion" class="form-control" rows="3" placeholder="Detalles adicionales..."></textarea>
+              </div>
+
+              <div class="mt-4 d-flex justify-content-between">
+                <button type="button" class="btn btn-outline-secondary px-4" onclick="prevStep(1)">&laquo; Atrás</button>
+                <button type="button" class="btn btn-dark btn-lg px-4" onclick="nextStep(3)">Siguiente &raquo;</button>
+              </div>
+            </div>
+
+            <div id="step3" class="form-step d-none">
+              <h4 class="fw-bold mb-4">3. Datos de Contacto</h4>
+              
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold small text-uppercase">Nombre completo *</label>
+                  <input type="text" name="nombre" class="form-control form-control-lg" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold small text-uppercase">Teléfono</label>
+                  <input type="tel" name="telefono" class="form-control form-control-lg">
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-bold small text-uppercase">Email *</label>
+                  <input type="email" name="email" class="form-control form-control-lg" required>
+                </div>
+                <input type="text" name="website" style="display:none;">
+              </div>
+
+              <div class="alert alert-light mt-4 border">
+                <small class="text-muted"><i class="bi bi-shield-lock me-1"></i> Tus datos están seguros. Solo los usaremos para enviarte la valoración.</small>
+              </div>
+
+              <div class="mt-4 d-flex justify-content-between">
+                <button type="button" class="btn btn-outline-secondary px-4" onclick="prevStep(2)">&laquo; Atrás</button>
+                <button type="submit" class="btn btn-warning btn-lg px-5 fw-bold">Solicitar Tasación</button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  function nextStep(step) {
+    // Ocultar todos
+    document.querySelectorAll('.form-step').forEach(el => el.classList.add('d-none'));
+    // Mostrar el actual
+    document.getElementById('step' + step).classList.remove('d-none');
+    
+    // Actualizar barra
+    const percent = step === 1 ? '33%' : (step === 2 ? '66%' : '100%');
+    document.getElementById('progressBar').style.width = percent;
+  }
+
+  function prevStep(step) {
+    nextStep(step); // Reutilizamos la lógica
+  }
+</script>
+
+{% endblock %}

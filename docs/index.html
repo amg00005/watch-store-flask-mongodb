@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Inicio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="static/css/site.css">
+  <style>
+      /* Ajuste rápido para el footer */
+      footer { background-color: #111; color: #bbb; font-size: 0.9rem; }
+      footer h5 { color: #D4AF37; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 1rem; margin-bottom: 1.5rem; }
+      footer a { color: #bbb; text-decoration: none; transition: 0.3s; }
+      footer a:hover { color: #fff; padding-left: 5px; }
+      .navbar-brand { font-weight: 800; letter-spacing: 2px; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <div class="aviso">Proyecto universitario. Tienda, marcas y precios ficticios: aquí no se vende nada.</div>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">LUNARIA</a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-medium">
+          <li class="nav-item px-2"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item px-2"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+          <li class="nav-item px-2"><a class="nav-link" href="subastas.html">Subastas</a></li>
+          
+          <li class="nav-item px-2"><a class="nav-link text-warning" href="estadisticas.html">Estadísticas</a></li>
+          
+          <li class="nav-item px-2"><a class="nav-link" href="tasacion.html">Vender Reloj</a></li>
+          <li class="nav-item px-2"><a class="nav-link" href="nosotros.html">La Maison</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          
+            <a href="login.html" class="text-dark"><i class="bi bi-person fs-5"></i></a>
+          
+
+          <a href="cesta.html" class="position-relative text-dark">
+            <i class="bi bi-bag fs-5"></i>
+            
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1">
+    
+
+<section class="hero">
+  <div class="hero-texto">
+    <h1>Lunaria</h1>
+    <p>Relojería de colección. Piezas únicas, con su historia completa.</p>
+    <div>
+      <a href="catalogo.html" class="btn btn-light btn-lg me-2">Explorar relojes</a>
+      <a href="tasacion.html" class="btn btn-outline-light btn-lg">Tasar un reloj</a>
+    </div>
+  </div>
+  <svg class="hero-reloj" viewBox="0 0 600 600" role="img" aria-label="Reloj que marca tu hora actual">
+    <circle cx="300" cy="300" r="286" fill="none" stroke="#e8dcc0" stroke-opacity=".35"/>
+    <g id="marcas" stroke="#e8dcc0"></g>
+    <circle cx="300" cy="420" r="62" fill="#081410"/>
+    <circle cx="300" cy="420" r="38" fill="#f1e6c8"/>
+    <circle id="sombra" cx="318" cy="412" r="37" fill="#081410"/>
+    <g stroke="#f7f1e2" stroke-linecap="round">
+      <path id="h" d="M300 300V168" stroke-width="13"/>
+      <path id="m" d="M300 300V84" stroke-width="7"/>
+    </g>
+    <path id="s" d="M300 344V54" stroke="#e2542d" stroke-width="3"/>
+    <circle cx="300" cy="300" r="11" fill="#e2542d"/>
+  </svg>
+</section>
+
+<section class="container py-5" data-reveal>
+  <h2 class="titulo mb-4">Relojes destacados</h2>
+  <div class="row g-4">
+    
+      <div class="col-6 col-lg-3">
+        <div class="watch-pro-card h-100 d-flex flex-column">
+          <div class="watch-media bg-light p-4"><img src="static/img/alba-nera-6.svg" class="w-100" alt="Alba Nera Eclipse Fase Lunar"></div>
+          <div class="p-3 flex-grow-1">
+            <div class="small text-muted">Alba Nera</div>
+            <h3 class="h6 fw-bold">Eclipse Fase Lunar</h3>
+            <div class="fw-semibold">82.350,00€</div>
+          </div>
+          <a href="#cesta" class="btn btn-dark rounded-0">Añadir a la cesta</a>
+        </div>
+      </div>
+    
+      <div class="col-6 col-lg-3">
+        <div class="watch-pro-card h-100 d-flex flex-column">
+          <div class="watch-media bg-light p-4"><img src="static/img/meridiano-6.svg" class="w-100" alt="Meridiano Eclipse Fase Lunar"></div>
+          <div class="p-3 flex-grow-1">
+            <div class="small text-muted">Meridiano</div>
+            <h3 class="h6 fw-bold">Eclipse Fase Lunar</h3>
+            <div class="fw-semibold">56.700,00€</div>
+          </div>
+          <a href="#cesta" class="btn btn-dark rounded-0">Añadir a la cesta</a>
+        </div>
+      </div>
+    
+      <div class="col-6 col-lg-3">
+        <div class="watch-pro-card h-100 d-flex flex-column">
+          <div class="watch-media bg-light p-4"><img src="static/img/fjordur-6.svg" class="w-100" alt="Fjordur Eclipse Fase Lunar"></div>
+          <div class="p-3 flex-grow-1">
+            <div class="small text-muted">Fjordur</div>
+            <h3 class="h6 fw-bold">Eclipse Fase Lunar</h3>
+            <div class="fw-semibold">48.600,00€</div>
+          </div>
+          <a href="#cesta" class="btn btn-dark rounded-0">Añadir a la cesta</a>
+        </div>
+      </div>
+    
+      <div class="col-6 col-lg-3">
+        <div class="watch-pro-card h-100 d-flex flex-column">
+          <div class="watch-media bg-light p-4"><img src="static/img/cierzo-6.svg" class="w-100" alt="Cierzo Eclipse Fase Lunar"></div>
+          <div class="p-3 flex-grow-1">
+            <div class="small text-muted">Cierzo</div>
+            <h3 class="h6 fw-bold">Eclipse Fase Lunar</h3>
+            <div class="fw-semibold">39.150,00€</div>
+          </div>
+          <a href="#cesta" class="btn btn-dark rounded-0">Añadir a la cesta</a>
+        </div>
+      </div>
+    
+      <div class="col-6 col-lg-3">
+        <div class="watch-pro-card h-100 d-flex flex-column">
+          <div class="watch-media bg-light p-4"><img src="static/img/alba-nera-5.svg" class="w-100" alt="Alba Nera Clásico Manual"></div>
+          <div class="p-3 flex-grow-1">
+            <div class="small text-muted">Alba Nera</div>
+            <h3 class="h6 fw-bold">Clásico Manual</h3>
+            <div class="fw-semibold">31.720,00€</div>
+          </div>
+          <a href="#cesta" class="btn btn-dark rounded-0">Añadir a la cesta</a>
+        </div>
+      </div>
+    
+      <div class="col-6 col-lg-3">
+        <div class="watch-pro-card h-100 d-flex flex-column">
+          <div class="watch-media bg-light p-4"><img src="static/img/meridiano-5.svg" class="w-100" alt="Meridiano Clásico Manual"></div>
+          <div class="p-3 flex-grow-1">
+            <div class="small text-muted">Meridiano</div>
+            <h3 class="h6 fw-bold">Clásico Manual</h3>
+            <div class="fw-semibold">21.840,00€</div>
+          </div>
+          <a href="#cesta" class="btn btn-dark rounded-0">Añadir a la cesta</a>
+        </div>
+      </div>
+    
+      <div class="col-6 col-lg-3">
+        <div class="watch-pro-card h-100 d-flex flex-column">
+          <div class="watch-media bg-light p-4"><img src="static/img/fjordur-5.svg" class="w-100" alt="Fjordur Clásico Manual"></div>
+          <div class="p-3 flex-grow-1">
+            <div class="small text-muted">Fjordur</div>
+            <h3 class="h6 fw-bold">Clásico Manual</h3>
+            <div class="fw-semibold">18.720,00€</div>
+          </div>
+          <a href="#cesta" class="btn btn-dark rounded-0">Añadir a la cesta</a>
+        </div>
+      </div>
+    
+      <div class="col-6 col-lg-3">
+        <div class="watch-pro-card h-100 d-flex flex-column">
+          <div class="watch-media bg-light p-4"><img src="static/img/alba-nera-4.svg" class="w-100" alt="Alba Nera Vigía GMT"></div>
+          <div class="p-3 flex-grow-1">
+            <div class="small text-muted">Alba Nera</div>
+            <h3 class="h6 fw-bold">Vigía GMT</h3>
+            <div class="fw-semibold">15.860,00€</div>
+          </div>
+          <a href="#cesta" class="btn btn-dark rounded-0">Añadir a la cesta</a>
+        </div>
+      </div>
+    
+  </div>
+</section>
+
+
+  </main>
+
+  <footer class="pt-5 pb-3 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5>LUNARIA</h5>
+          <p>Tienda ficticia creada para practicar con Flask y MongoDB.</p>
+        </div>
+        <div class="col-md-2">
+          <h5>Explorar</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="catalogo.html">Novedades</a></li>
+            <li class="mb-2"><a href="catalogo.html?brand=Cierzo">Cierzo</a></li>
+            <li class="mb-2"><a href="catalogo.html?brand=Meridiano">Meridiano</a></li>
+            <li class="mb-2"><a href="subastas.html">Próximas Subastas</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Atención al Cliente</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="contacto.html">Contacto</a></li>
+            <li class="mb-2"><a href="#">Envíos y Devoluciones</a></li>
+            <li class="mb-2"><a href="tasacion.html">Tasación Gratuita</a></li>
+            <li class="mb-2"><a href="#">Garantía</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Newsletter</h5>
+          <form action="#" class="mt-3">
+            <div class="input-group">
+              <input type="email" class="form-control bg-dark border-secondary text-white" placeholder="Tu email...">
+              <button class="btn btn-outline-light" type="button">OK</button>
+            </div>
+          </form>
+          <div class="mt-4 fs-5">
+            <a href="#" class="me-3"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary mt-5 mb-3">
+      <div class="text-center small opacity-50">
+        &copy; 2025 Lunaria. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="static/js/site.js"></script>
+  
+  
+<script>
+  const NS = "http://www.w3.org/2000/svg", g = document.getElementById("marcas");
+  for (let i = 0; i < 60; i++) {
+    const l = document.createElementNS(NS, "path"), hora = i % 5 === 0;
+    l.setAttribute("d", `M300 32V${hora ? 66 : 44}`);
+    l.setAttribute("stroke-width", hora ? 6 : 1.5);
+    l.setAttribute("transform", `rotate(${i * 6} 300 300)`);
+    g.appendChild(l);
+  }
+  const giro = (id, a) => document.getElementById(id).setAttribute("transform", `rotate(${a} 300 300)`);
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function hora() {
+    const d = new Date(), s = d.getSeconds() + (quieto ? 0 : d.getMilliseconds() / 1000), m = d.getMinutes() + s / 60, h = d.getHours() % 12 + m / 60;
+    giro("h", h * 30); giro("m", m * 6); giro("s", s * 6);
+    quieto ? setTimeout(hora, 1000) : requestAnimationFrame(hora);
+  }
+  hora();
+</script>
+
+<script>
+document.querySelectorAll("form[method=post i]").forEach(f => { f.removeAttribute("onsubmit"); f.addEventListener("submit", e => { e.preventDefault(); aviso("Demo: no se envía ningún dato"); }); });
+document.querySelectorAll('a[href="#cesta"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); aviso("Añadido a la cesta (demo)"); }));
+const piezas = document.querySelectorAll(".pieza");
+if (piezas.length) {
+  const q = new URLSearchParams(location.search), v = k => (q.get(k) || "").toLowerCase();
+  let n = 0;
+  piezas.forEach(p => {
+    const d = p.dataset, ok = ["brand", "mechanism", "material"].every(k => !v(k) || d[k].toLowerCase() === v(k)) && (!v("min_price") || +d.price >= +v("min_price")) && (!v("max_price") || +d.price <= +v("max_price"));
+    p.hidden = !ok; n += ok;
+  });
+  document.getElementById("total").textContent = n;
+  for (const [k, x] of q) document.querySelectorAll(`[name="${k}"]`).forEach(e => { if (e.type === "radio") e.checked = e.value === x; else e.value = x; });
+}
+</script></body>
+</html>

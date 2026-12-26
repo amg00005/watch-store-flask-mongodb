@@ -1,0 +1,177 @@
+{% extends "_base.html" %}
+
+{% block extra_styles %}
+<style>
+  /* HERO LIMPIO */
+  .hero-subastas{
+    background:#fff;
+    border-bottom: 1px solid #eee;
+    padding: 60px 0 40px;
+    text-align: center;
+  }
+  .hero-subastas h1 { letter-spacing: -1px; }
+
+  /* TARJETA DESTACADA (LIVE) */
+  .live-lot-card {
+    background: #000;
+    color: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+  .live-badge {
+    position: absolute; top: 20px; right: 20px;
+    background: #dc3545; color: #fff;
+    padding: 5px 15px; border-radius: 50px;
+    font-weight: bold; text-transform: uppercase; font-size: 0.75rem;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0% {opacity:1;} 50% {opacity:0.6;} 100% {opacity:1;} }
+
+  /* TARJETAS NORMALES */
+  .auction-card{
+    border:0; border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+    transition:transform .3s ease;
+    background:#fff; border:1px solid #f0f0f0;
+  }
+  .auction-card:hover{ transform:translateY(-5px); }
+
+  /* CONTADOR */
+  .countdown-text { font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<header class="hero-subastas">
+  <div class="container">
+    <div class="text-warning text-uppercase fw-bold small mb-2" style="letter-spacing: 2px;">Lunaria Auctions</div>
+    <h1 class="display-4 fw-bold mb-3">Subastas Privadas</h1>
+    <p class="text-muted lead mx-auto" style="max-width: 600px;">
+      Acceso exclusivo a piezas de colección. Puja en tiempo real con total seguridad.
+    </p>
+  </div>
+</header>
+
+<section class="container py-5">
+  
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-10">
+        <div class="live-lot-card shadow-lg">
+                <div class="col-md-6 p-4 p-lg-5 d-flex flex-column justify-content-center">
+                    <div class="live-badge">● En vivo ahora</div>
+                    <div class="text-white-50 text-uppercase small mb-1">Lote Especial #001</div>
+                    <h2 class="fw-bold mb-3">Lunaria Eclipse N.º 1</h2>
+                    <p class="text-white-50 mb-4">La pieza más codiciada del año. Subasta benéfica especial de apertura.</p>
+                    
+                    <div class="d-flex gap-3 align-items-end">
+                        <div>
+                            <small class="d-block text-white-50">Puja actual</small>
+                            <span class="h2 fw-bold text-warning mb-0">1.250.000 €</span>
+                        </div>
+                        <button class="btn btn-light rounded-pill px-4 fw-bold ms-auto">Entrar a Sala</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-4 px-2">
+      <h3 class="h5 fw-bold m-0">Calendario de Eventos</h3>
+      <a href="#" class="text-decoration-none small text-muted">Ver histórico</a>
+  </div>
+
+  <div class="row g-4 justify-content-center">
+    {% if auctions|length == 0 %}
+      <div class="col-12 text-center py-5">
+         <h3 class="text-muted">No hay subastas programadas.</h3>
+      </div>
+    {% else %}
+      {% for subasta in auctions %}
+      <div class="col-md-6 col-lg-4">
+        <div class="auction-card h-100 p-4 d-flex flex-column">
+            
+            <div class="d-flex justify-content-between align-items-start mb-3">
+               <span class="badge bg-light text-dark border">{{ subasta.estado }}</span>
+               <small class="text-muted fw-bold">Lote #{{ subasta.lote }}</small>
+            </div>
+
+            <div class="mb-3 flex-grow-1">
+                <h4 class="h5 fw-bold mb-1">{{ subasta.titulo }}</h4>
+                <p class="text-muted small">Fecha: {{ subasta.fecha }}</p>
+            </div>
+
+            <div class="bg-light rounded p-3 mb-3 text-center border">
+                <small class="text-uppercase text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">Comienza en</small>
+                <div class="h4 fw-bold mb-0 countdown-text" data-countdown="{{ subasta.datetime_iso }}">
+                   &nbsp;
+                </div>
+            </div>
+
+            <button class="btn btn-outline-dark w-100 rounded-pill">Ver Catálogo</button>
+        </div>
+      </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="row justify-content-center mt-5 pt-4">
+    <div class="col-md-6 text-center">
+       <h4 class="h6 fw-bold mb-3">No te pierdas ninguna puja</h4>
+       
+       {% if info %}<div class="alert alert-success">{{ info }}</div>{% endif %}
+       {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+       <form method="POST" action="{{ url_for('subastas') }}" class="input-group">
+           <input type="email" name="email" class="form-control" placeholder="Tu correo electrónico" required>
+           <button type="submit" class="btn btn-dark">Suscribirme</button>
+       </form>
+       <p class="text-muted mt-2" style="font-size: 0.75rem;">Te avisaremos 24h antes del inicio.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // --- CONTADOR INSTANTÁNEO ---
+  (function(){
+    const nodes = document.querySelectorAll('.countdown-text');
+    if(!nodes.length) return;
+
+    function formatDiff(ms){
+      if(ms <= 0) return "ABIERTA"; // Si el tiempo pasa, pone ABIERTA
+      
+      const totalSeconds = Math.floor(ms / 1000);
+      const days  = Math.floor(totalSeconds / (3600 * 24));
+      const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+      const mins  = Math.floor((totalSeconds % 3600) / 60);
+      const secs  = totalSeconds % 60;
+
+      const dStr = days > 0 ? days + "d " : ""; 
+      const hStr = String(hours).padStart(2, "0") + "h ";
+      const mStr = String(mins).padStart(2, "0") + "m ";
+      const sStr = String(secs).padStart(2, "0") + "s";
+
+      return dStr + hStr + mStr + sStr;
+    }
+
+    function tick(){
+      const now = new Date().getTime();
+      nodes.forEach(el => {
+        const iso = el.getAttribute('data-countdown');
+        if(!iso) return;
+        const target = Date.parse(iso);
+        const diff = target - now;
+        el.textContent = formatDiff(diff);
+      });
+    }
+
+    tick(); // Ejecutar YA
+    setInterval(tick, 1000); // Repetir
+  })();
+</script>
+{% endblock %}

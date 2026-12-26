@@ -1,0 +1,195 @@
+{% extends "_base.html" %}
+
+{% block extra_styles %}
+<style>
+    .chart-card {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        padding: 25px;
+        height: 100%;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        transition: transform 0.3s;
+    }
+    .chart-card:hover { transform: translateY(-5px); }
+    .chart-header {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #888;
+        margin-bottom: 20px;
+        font-weight: 600;
+        border-bottom: 1px solid #f0f0f0;
+        padding-bottom: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="bg-light py-5 text-center">
+  <div class="container">
+    <h1 class="display-5 fw-bold serif">Market Intelligence</h1>
+    <p class="text-muted">Análisis profundo del catálogo usando MongoDB Aggregation Framework ($bucket, $group, $match).</p>
+  </div>
+</div>
+
+<div class="container py-5">
+  
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="chart-card">
+        <div class="chart-header"><i class="bi bi-bar-chart-fill me-2 text-warning"></i>Precio Medio por Marca</div>
+        <canvas id="priceChart"></canvas>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="chart-card">
+        <div class="chart-header"><i class="bi bi-gem me-2 text-info"></i>Materiales más usados</div>
+        <div style="max-height: 300px; display:flex; justify-content:center;">
+             <canvas id="materialChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-lg-6">
+      <div class="chart-card">
+        <div class="chart-header"><i class="bi bi-wallet2 me-2 text-success"></i>Segmentación de Precios</div>
+        <canvas id="rangesChart"></canvas>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="chart-card">
+        <div class="chart-header"><i class="bi bi-gear-fill me-2 text-secondary"></i>Tecnología del Movimiento</div>
+        <div style="max-height: 300px; display:flex; justify-content:center;">
+            <canvas id="mechChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-header bg-dark text-white py-3">
+      <h5 class="m-0 fw-light serif">Valoración por Origen</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-4">País de Origen</th>
+                    <th class="text-end">Precio Medio</th>
+                    <th class="text-end pe-4">Volumen</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in by_country %}
+                <tr>
+                    <td class="ps-4 fw-bold">{{ c._id or "Internacional" }}</td>
+                    <td class="text-end" style="color: #C5A059; font-weight:bold;">{{ c.avg_price|money }}</td>
+                    <td class="text-end pe-4 text-muted">{{ c.total_relojes }} uds.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    
+    // --- 1. DATOS DESDE FLASK ---
+    const brandsLabels = [{% for b in top_brands %}"{{ b._id }}",{% endfor %}];
+    const brandsPrices = [{% for b in top_brands %}{{ b.avg_price }},{% endfor %}];
+
+    const matLabels = [{% for m in by_material %}"{{ m._id }}",{% endfor %}];
+    const matCounts = [{% for m in by_material %}{{ m.total }},{% endfor %}];
+
+    const rangeLabels = [{% for r in ranges_data %}"{{ r.label }}",{% endfor %}];
+    const rangeCounts = [{% for r in ranges_data %}{{ r.count }},{% endfor %}];
+
+    const mechLabels = [{% for m in by_mechanism %}"{{ m._id or 'Otros' }}",{% endfor %}];
+    const mechCounts = [{% for m in by_mechanism %}{{ m.total }},{% endfor %}];
+
+    // --- GRÁFICO 1: BARRAS (Marcas) ---
+    new Chart(document.getElementById('priceChart'), {
+        type: 'bar',
+        data: {
+            labels: brandsLabels,
+            datasets: [{
+                label: 'Precio Medio (€)',
+                data: brandsPrices,
+                backgroundColor: '#C5A059',
+                borderRadius: 4
+            }]
+        },
+        options: { plugins: { legend: { display: false } } }
+    });
+
+    // --- GRÁFICO 2: POLAR AREA (Materiales - NUEVO) ---
+    new Chart(document.getElementById('materialChart'), {
+        type: 'polarArea',
+        data: {
+            labels: matLabels,
+            datasets: [{
+                data: matCounts,
+                backgroundColor: [
+                    'rgba(197, 160, 89, 0.7)', // Gold
+                    'rgba(192, 192, 192, 0.7)', // Silver
+                    'rgba(50, 50, 50, 0.7)',    // Black
+                    'rgba(205, 127, 50, 0.7)',  // Bronze
+                    'rgba(100, 149, 237, 0.7)'  // Blue
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: { 
+            responsive: true,
+            scales: { r: { ticks: { display: false } } } 
+        }
+    });
+
+    // --- GRÁFICO 3: BARRAS HORIZONTALES (Rangos - NUEVO) ---
+    new Chart(document.getElementById('rangesChart'), {
+        type: 'bar',
+        data: {
+            labels: rangeLabels,
+            datasets: [{
+                label: 'Cantidad de Relojes',
+                data: rangeCounts,
+                backgroundColor: '#1a1a1a',
+                borderRadius: 4
+            }]
+        },
+        options: { 
+            indexAxis: 'y', // Hace que las barras sean horizontales
+            plugins: { legend: { display: false } } 
+        }
+    });
+
+    // --- GRÁFICO 4: DONUT (Mecanismos) ---
+    new Chart(document.getElementById('mechChart'), {
+        type: 'doughnut',
+        data: {
+            labels: mechLabels,
+            datasets: [{
+                data: mechCounts,
+                backgroundColor: ['#333', '#666', '#999', '#C5A059', '#eee'],
+                borderWidth: 0
+            }]
+        },
+        options: { cutout: '70%' }
+    });
+
+  });
+</script>
+{% endblock %}
